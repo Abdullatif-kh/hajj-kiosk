@@ -28,7 +28,7 @@
 
   --r: 1.25rem;
   --shadow: 0 .1rem .2rem rgba(22, 32, 28, .05), 0 .6rem 1.6rem rgba(22, 32, 28, .06);
-  --font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 
   /* the smaller of a width-based and a height-based size, so wide-and-short screens never overflow */
   font-size: clamp(11px, min(1.6vw, 2.2vh), 30px);
@@ -129,9 +129,11 @@ bdi { unicode-bidi: isolate; }
   padding: 1.8rem;
   color: #f3efe6;
   background:
-    radial-gradient(60% 50% at 50% 55%, rgba(216, 182, 94, .18), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d8b65e' stroke-opacity='.13' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='8'/%3E%3C/g%3E%3C/svg%3E"),
-    var(--green);
+    url("../img/ornament-8.svg") right -3.5rem top -2.5rem / 13rem no-repeat,
+    url("../img/ornament-6.svg") left -4rem bottom 5rem / 15rem no-repeat,
+    url("../img/ornament-8.svg") left 2rem top 38% / 5rem no-repeat,
+    radial-gradient(60% 45% at 50% 52%, rgba(216, 182, 94, .16), transparent 70%),
+    linear-gradient(160deg, #134536, var(--green) 55%, #0b2f26);
   overflow: hidden;
 }
 .lang-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -450,3 +452,8 @@ bdi { unicode-bidi: isolate; }
 .qty { color: inherit; }
 .band-note.gold .qty { background: var(--gold); color: #fff; }
 .band-note.blue .qty { background: var(--blue); color: #fff; }
+@media (orientation: portrait) {
+  .svc { padding-block: .6rem; }
+  .svc .art-one img { max-height: 5rem; }
+  .svc .art-pair img { max-height: 4rem; }
+}

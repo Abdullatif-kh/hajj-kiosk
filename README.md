@@ -34,6 +34,13 @@ We designed the kiosk around those people first, following the human-centred des
 
 ![The service screen: three services and two ticket counters](docs/screenshots/02-service.webp)
 
+## Visual identity
+
+- **Gold and black, like the Haram itself.** The Kaaba's kiswa is black and gold, and gold runs through the Haram's metalwork, lamps and signage, so gold is the accent everywhere. Deep green carries the primary actions.
+- **IBM Plex Sans Arabic**, the typeface used across Saudi government services, so the kiosk feels familiar to anyone who has used them.
+- **Islamic geometric ornaments** on the welcome screen only: an eight-fold star rosette and a six-fold honeycomb rosette, drawn from exact geometry as thin gold outlines and kept faint so they never compete with the content.
+- **A logo that says what the service is:** an electric cart above the circuit of tawaf.
+
 ## Design considerations
 
 ### PACT analysis
@@ -147,7 +154,7 @@ cd hajj-kiosk
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. The only thing loaded from the internet is the Readex Pro font; without it the kiosk falls back to a system font.
+Then open http://localhost:8000. The only thing loaded from the internet is the IBM Plex Sans Arabic font, the typeface of the Saudi unified government design system; without it the kiosk falls back to a system font.
 
 ### Useful links
 
@@ -169,7 +176,7 @@ Then open http://localhost:8000. The only thing loaded from the internet is the 
 │   ├── js/icons.js       Interface icons as inline SVG
 │   ├── js/art.js         The animated card and cash illustrations
 │   ├── js/app.js         Screens, the booking flow and the timers
-│   ├── img/              Tawaf and Sa'ee illustrations
+│   ├── img/              Tawaf and Sa'ee illustrations and the geometric ornaments
 │   ├── video/            The wristband video (640 × 360, 136 KB, no sound)
 │   └── flags/            Language flags
 ├── docs/                 Screenshots, animations and concept images used in this README
