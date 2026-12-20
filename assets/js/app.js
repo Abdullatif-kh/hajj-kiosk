@@ -129,7 +129,7 @@
               <img class="brand-mark" src="assets/favicon.svg" alt="">
               <span class="brand-name"><span lang="ar">حجز الطواف والسعي</span><span>Tawaf and Sa'ee booking</span></span>
             </div>
-            <button class="help" data-act="help" aria-label="مساعدة · Help">${I.help}<span>مساعدة · Help</span></button>
+            <button class="help help-dual" data-act="help" aria-label="مساعدة، Help">${I.help}<span><b lang="ar">مساعدة</b><i>Help</i></span></button>
           </div>
           <div class="lang-hero-art"><img src="assets/img/tawaf.svg" alt=""></div>
           <div class="lang-hello">
@@ -224,20 +224,32 @@
     summary: () => {
       const sl = slots[S.slot];
       const price = K.PRICES[S.service];
+      const each = t().summary.each.replace("{n}", money(price));
       return `
         ${header()}
         <section class="screen body summary">
           <h1>${t().summary.title}</h1>
-          <div class="sum-card">
-            <div class="sum-art">${serviceArt(S.service, "big")}</div>
-            <dl class="sum">
-              <div><dt>${t().summary.service}</dt><dd>${serviceName(S.service)}</dd></div>
-              <div><dt>${t().summary.time}</dt><dd>${clock(sl.time)}<span class="muted">${sl.tomorrow ? t().slot.tomorrow : t().slot.today}</span></dd></div>
-              ${S.regular ? `<div class="gold"><dt>${I.band}${t().summary.gold}</dt><dd><bdi>${S.regular} ×</bdi> ${money(price)}</dd></div>` : ""}
-              ${S.special ? `<div class="blue"><dt>${I.band}${t().summary.blue}</dt><dd><bdi>${S.special} ×</bdi> <b class="free">${t().summary.free}</b></dd></div>` : ""}
-              <div class="sum-total"><dt>${t().summary.total}</dt><dd>${money(price * S.regular)}</dd></div>
-            </dl>
+          <div class="sum-grid">
+            <div class="sum-tile">
+              <span class="sum-art">${serviceArt(S.service)}</span>
+              <div class="sum-text"><small>${t().summary.service}</small><strong>${serviceName(S.service)}</strong></div>
+            </div>
+            <div class="sum-tile">
+              <span class="sum-ico">${I.clock}</span>
+              <div class="sum-text"><small>${t().summary.time}</small><strong>${clock(sl.time)}</strong><span>${sl.tomorrow ? t().slot.tomorrow : t().slot.today}</span></div>
+            </div>
+            ${S.regular ? `
+            <div class="sum-tile gold">
+              <span class="sum-ico">${I.band}</span>
+              <div class="sum-text"><small>${t().summary.gold}</small><strong>${money(price * S.regular)}</strong><span><span class="qty">${S.regular}</span>${each}</span></div>
+            </div>` : ""}
+            ${S.special ? `
+            <div class="sum-tile blue">
+              <span class="sum-ico">${I.band}</span>
+              <div class="sum-text"><small>${t().summary.blue}</small><strong>${t().summary.free}</strong><span><span class="qty">${S.special}</span></span></div>
+            </div>` : ""}
           </div>
+          <div class="sum-total"><small>${t().summary.total}</small><strong>${money(price * S.regular)}</strong></div>
         </section>
         ${nav({ back: "edit", next: "toPay", nextLabel: t().summary.next })}`;
     },
@@ -246,7 +258,9 @@
       const method = (id, icon, title, note) => `
         <button class="pay ${S.pay === id ? "on" : ""}" data-act="pay" data-id="${id}" aria-pressed="${S.pay === id}">
           <span class="pay-ico">${icon}</span>
-          <span class="pay-text"><span class="pay-title">${title}</span><span class="pay-note">${note}</span></span>
+          <span class="pay-text"><span class="pay-title">${title}</span>${id === "card"
+            ? `<span class="pay-logos" aria-label="${note}"><img src="assets/pay/mada.webp" alt="mada"><img src="assets/pay/visa.svg" alt="Visa"><img src="assets/pay/apple-pay.svg" alt="Apple Pay"></span>`
+            : `<span class="pay-note">${note}</span>`}</span>
           <span class="radio"></span>
         </button>`;
       const demo = S.pay
@@ -415,6 +429,7 @@
   }
 
   const go = (screen) => {
+    kiosk.dataset.nav = ORDER.indexOf(screen) >= ORDER.indexOf(S.screen) ? "forward" : "back";
     S.screen = screen;
     render();
   };
@@ -477,7 +492,8 @@
   let tick = 0;
   setInterval(() => {
     tick++;
-    if (S.processing) return;
+    // ?still=1 freezes every countdown, so documentation screenshots and the layout check see a stable screen
+    if (S.processing || document.documentElement.classList.contains("still")) return;
 
     if (inSession() && S.screen !== "confirmation") {
       S.sessionLeft--;

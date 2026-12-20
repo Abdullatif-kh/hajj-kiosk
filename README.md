@@ -37,9 +37,10 @@ We designed the kiosk around those people first, following the human-centred des
 ## Visual identity
 
 - **Gold and black, like the Haram itself.** The Kaaba's kiswa is black and gold, and gold runs through the Haram's metalwork, lamps and signage, so gold is the accent everywhere. Deep green carries the primary actions.
-- **IBM Plex Sans Arabic**, the typeface used across Saudi government services, so the kiosk feels familiar to anyone who has used them.
+- **A typeface for each script:** Almarai for Arabic, a clear typeface designed for Saudi use; IBM Plex Sans for the Latin-script languages; IBM Plex Sans Arabic for Urdu, which needs letters Almarai does not have; Noto Sans Bengali for Bengali.
 - **Islamic geometric ornaments** on the welcome screen only: an eight-fold star rosette and a six-fold honeycomb rosette, drawn from exact geometry as thin gold outlines and kept faint so they never compete with the content.
-- **A logo that says what the service is:** an electric cart above the circuit of tawaf.
+- **A logo that says what the service is:** an electric cart drawn in fine gold lines inside an eight-pointed star.
+- **Motion with a purpose:** moving to the next step slides the new screen in from the direction you are reading toward, and the line in the progress bar fills to the new step. Going back slides the other way. Choosing an option changes only that option, so nothing on the screen jumps.
 
 ## Design considerations
 
@@ -159,7 +160,7 @@ cd hajj-kiosk
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. The only thing loaded from the internet is the IBM Plex Sans Arabic font, the typeface of the Saudi unified government design system; without it the kiosk falls back to a system font.
+Then open http://localhost:8000. The only things loaded from the internet are the fonts; without them the kiosk falls back to system fonts.
 
 ### Useful links
 
@@ -196,6 +197,7 @@ To add a language, copy the `en` block in `assets/js/i18n.js`, translate it, and
 - The height-adjusting stand, the hardware help button and the card and cash readers are part of the design, not of this code.
 - The pickup map is a schematic, not a real map of the Haram.
 - The concept images are AI-generated visualisations of the kiosk, not photographs of a real installation.
+- mada, Visa and Apple Pay are trademarks of their owners and appear only as payment acceptance marks. The mada mark is taken from a public-domain acceptance sticker on Wikimedia Commons; the Visa and Apple Pay marks are the files published on Wikimedia Commons.
 
 ## Team
 

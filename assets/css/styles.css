@@ -28,7 +28,10 @@
 
   --r: 1.25rem;
   --shadow: 0 .1rem .2rem rgba(22, 32, 28, .05), 0 .6rem 1.6rem rgba(22, 32, 28, .06);
-  --font: "IBM Plex Sans Arabic", "IBM Plex Sans", "Noto Sans Bengali", "Segoe UI", Tahoma, sans-serif;
+  --font: "IBM Plex Sans", "Almarai", "Segoe UI", Tahoma, sans-serif;
+  --font-ar: "Almarai", "IBM Plex Sans", Tahoma, sans-serif;
+  --font-ur: "IBM Plex Sans Arabic", "Almarai", Tahoma, sans-serif;
+  --font-bn: "Noto Sans Bengali", "IBM Plex Sans", sans-serif;
 
   /* the smaller of a width-based and a height-based size, so wide-and-short screens never overflow */
   font-size: clamp(11px, min(1.6vw, 2.2vh), 30px);
@@ -213,26 +216,6 @@ bdi { unicode-bidi: isolate; }
 .scroll-hint svg { width: 1.6rem; height: 1.6rem; animation: nudge 1.4s ease-in-out infinite; }
 .scroll-hint.gone { opacity: 0; }
 @keyframes nudge { 50% { transform: translateY(.3rem); } }
-
-/* ---------- summary ---------- */
-.sum-card { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); border-radius: 1.5rem; background: var(--card); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
-.sum-art { display: grid; place-items: center; padding: 1.5rem; background: var(--gold-soft); }
-.sum-art .art-one img { width: min(15rem, 90%); }
-.sum-art .art-pair { flex-direction: column; gap: 1rem; }
-.sum-art .art-pair img { width: min(11rem, 80%); }
-.sum { margin: 0; display: flex; flex-direction: column; }
-.sum > div { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.6rem; border-bottom: 1px solid var(--line); }
-.sum dt { display: flex; align-items: center; gap: .6rem; color: var(--ink-2); font-size: 1.05rem; }
-.sum dt svg { width: 1.5rem; height: 1.5rem; }
-.sum dd { margin: 0; display: flex; align-items: baseline; gap: .6rem; font-size: 1.3rem; font-weight: 500; }
-.sum dd .muted { font-size: .9rem; }
-.sum .gold dt svg { color: var(--gold); }
-.sum .blue dt { color: var(--blue); }
-.sum .blue dt svg { color: var(--blue); }
-.free { color: var(--ok); font-weight: 600; }
-.sum-total { background: var(--green); border-bottom: 0 !important; }
-.sum-total dt { color: #c3cfc9; font-weight: 500; }
-.sum-total dd { color: #fff; font-size: 2rem; font-weight: 600; }
 
 /* ---------- payment ---------- */
 .pay-row { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.2rem; }
@@ -470,3 +453,84 @@ bdi { unicode-bidi: isolate; }
   .slot-hour { padding: .3rem 0; }
 }
 .face span { color: var(--ink); }
+
+/* ---------- fonts per script ----------
+   Arabic in Almarai, Urdu in IBM Plex Sans Arabic (it has every Urdu letter),
+   Bengali in Noto Sans Bengali, the Latin-script languages in IBM Plex Sans. */
+:lang(ar) { font-family: var(--font-ar); }
+:lang(ur) { font-family: var(--font-ur); }
+:lang(bn) { font-family: var(--font-bn); }
+:lang(ar) .screen h1, :lang(ar) .btn, :lang(ar) .svc-name, :lang(ar) .brand-name { font-weight: 700; }
+
+/* ---------- brand ---------- */
+.brand-mark { border-radius: .7rem; }
+.top .brand-name { font-size: 1.1rem; font-weight: 700; max-width: 11rem; line-height: 1.3; color: var(--green); }
+.lang-hero .brand-name span:first-child { font-family: var(--font-ar); font-size: 1.15rem; font-weight: 700; }
+
+/* help on the welcome screen: Arabic above, English below */
+.help-dual { height: auto; padding: .55rem 1rem; gap: .6rem; }
+.help-dual span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.help-dual b { font-family: var(--font-ar); font-weight: 700; font-size: 1rem; }
+.help-dual i { font-style: normal; font-weight: 500; font-size: .8rem; opacity: .85; }
+
+/* ---------- transitions between steps ----------
+   The new screen slides in from the side you are moving toward, and the line to the new step fills. */
+.kiosk[data-nav] .screen.body { animation: none; }
+.kiosk[data-nav="forward"] .screen.body { animation: slideFwd .38s cubic-bezier(.2, .8, .2, 1) both; }
+.kiosk[data-nav="back"] .screen.body { animation: slideBack .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes slideFwd { from { opacity: 0; transform: translateX(3rem); } }
+@keyframes slideBack { from { opacity: 0; transform: translateX(-3rem); } }
+html[dir="rtl"] .kiosk[data-nav="forward"] .screen.body { animation-name: slideFwdRtl; }
+html[dir="rtl"] .kiosk[data-nav="back"] .screen.body { animation-name: slideBackRtl; }
+@keyframes slideFwdRtl { from { opacity: 0; transform: translateX(-3rem); } }
+@keyframes slideBackRtl { from { opacity: 0; transform: translateX(3rem); } }
+.steps li.now::before { background: var(--gold); transform-origin: left center; animation: fillLine .5s ease-out both; }
+html[dir="rtl"] .steps li.now::before { transform-origin: right center; }
+.kiosk[data-nav="back"] .steps li.now::before { animation: none; }
+.steps li.now .dot { animation: dotIn .45s .3s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes fillLine { from { transform: scaleX(0); } }
+@keyframes dotIn { from { transform: scale(.6); box-shadow: 0 0 0 0 var(--gold-soft); } }
+.still .screen.body, .still .steps li.now::before, .still .steps li.now .dot { animation: none !important; }
+
+/* ---------- summary ---------- */
+.sum-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 1rem; }
+.sum-tile { display: flex; align-items: center; gap: 1.1rem; padding: 1rem 1.3rem; min-height: 0; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sum-art, .sum-ico { flex-shrink: 0; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 1.1rem; background: var(--gold-soft); }
+.sum-art .art-one img { width: 4.4rem; }
+.sum-art .art-pair img { width: 2.3rem; }
+.sum-ico { color: var(--gold); }
+.sum-ico svg { width: 2.4rem; height: 2.4rem; }
+.sum-tile.blue { background: var(--blue-soft); border-color: var(--blue); box-shadow: none; }
+.sum-tile.blue .sum-ico { background: #fff; color: var(--blue); }
+.sum-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+.sum-text small { font-size: .9rem; color: var(--ink-2); }
+.sum-text strong { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.sum-text > span { display: flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--ink-2); }
+.sum-tile.blue small, .sum-tile.blue strong, .sum-tile.blue .sum-text > span { color: var(--blue); }
+.sum-tile.gold .qty { background: var(--gold); color: #fff; margin: 0; }
+.sum-tile.blue .qty { background: var(--blue); color: #fff; margin: 0; }
+.sum-total { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; padding: 1rem 1.6rem; border-radius: var(--r); background: var(--green); }
+.sum-total small { font-size: .95rem; color: #c3cfc9; }
+.sum-total strong { font-size: 2.2rem; font-weight: 700; color: #fff; line-height: 1.15; }
+@media (orientation: portrait) {
+  .sum-grid { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .sum-art, .sum-ico { width: 3.4rem; height: 3.4rem; }
+  .sum-text strong { font-size: 1.2rem; }
+  .sum-total { padding: .6rem 1.2rem; }
+  .sum-total strong { font-size: 1.5rem; }
+}
+
+/* ---------- payment scheme logos ---------- */
+.pay-logos { display: flex; align-items: center; gap: .9rem; margin-top: .45rem; direction: ltr; }
+.pay-logos img { height: 1.5rem; width: auto; }
+.pay-logos img[alt="Visa"] { height: 1.05rem; }
+.pay-logos img[alt="Apple Pay"] { height: 1.45rem; }
+
+/* the welcome drawing always fits the space left between the title and the greeting */
+.lang-hero-art { position: relative; }
+.lang-hero-art img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: min(72%, 22rem); max-height: 92%; }
+.sum-art .art-one, .sum-art .art-pair { width: 100%; height: 100%; padding: .35rem; gap: .1rem; }
+.sum-art .art-one img { width: auto; max-width: 88%; max-height: 88%; }
+.sum-art .art-pair img { width: auto; max-width: 48%; max-height: 80%; }

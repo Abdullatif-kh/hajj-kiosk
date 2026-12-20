@@ -62,7 +62,7 @@ window.ART = {
           <rect x="101" y="157" width="58" height="126" rx="5" fill="none" stroke="#2F7A55" stroke-width="1.5" opacity=".7"/>
           <circle cx="130" cy="186" r="17" fill="#CDEBD9" stroke="#2F7A55" stroke-width="1.5"/>
           <path d="M121 186h18M130 177v18" stroke="#2F7A55" stroke-width="1.5" opacity=".6"/>
-          <text x="130" y="248" text-anchor="middle" transform="rotate(-90 130 240)" font-family="IBM Plex Sans Arabic, sans-serif" font-weight="700" font-size="26" fill="#1F5C3E">100</text>
+          <text x="130" y="248" text-anchor="middle" transform="rotate(-90 130 240)" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="26" fill="#1F5C3E">100</text>
         </g>
       </g>
       <rect x="40" y="14" width="180" height="112" rx="18" fill="#1E2422"/>
