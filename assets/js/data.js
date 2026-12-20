@@ -15,12 +15,12 @@ window.KIOSK = {
   LANGUAGES: [
     { code: "ar", name: "العربية", flag: "SA", on: true },
     { code: "en", name: "English", flag: "GB", on: true },
-    { code: "ur", name: "اردو", flag: "PK", on: false },
-    { code: "fr", name: "Français", flag: "FR", on: false },
-    { code: "id", name: "Bahasa Indonesia", flag: "ID", on: false },
-    { code: "ms", name: "Bahasa Melayu", flag: "MY", on: false },
-    { code: "tr", name: "Türkçe", flag: "TR", on: false },
-    { code: "bn", name: "বাংলা", flag: "BD", on: false },
+    { code: "ur", name: "اردو", flag: "PK", on: true },
+    { code: "fr", name: "Français", flag: "FR", on: true },
+    { code: "id", name: "Bahasa Indonesia", flag: "ID", on: true },
+    { code: "ms", name: "Bahasa Melayu", flag: "MY", on: true },
+    { code: "tr", name: "Türkçe", flag: "TR", on: true },
+    { code: "bn", name: "বাংলা", flag: "BD", on: true },
   ],
 
   // Fifteen-minute slots starting from the next quarter hour, for the next 13.5 hours.

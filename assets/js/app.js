@@ -42,20 +42,44 @@
   // ---------- formatting ----------
   const two = (n) => String(n).padStart(2, "0");
   const mmss = (sec) => `${two(Math.floor(sec / 60))}:${two(sec % 60)}`;
-  const clock = (d) => {
-    let h = d.getHours();
+  // Time as the language writes it: 24-hour, or 12-hour with its own AM/PM words.
+  const timeParts = (d) => {
+    const tf = t().time;
     const m = two(d.getMinutes());
-    const pm = h >= 12;
-    h = h % 12 || 12;
-    const suffix = S.lang === "ar" ? (pm ? "م" : "ص") : pm ? "PM" : "AM";
-    return `<bdi class="clock">${h}:${m}<small>${suffix}</small></bdi>`;
+    if (tf.h24) return { hm: `${two(d.getHours())}:${m}`, suffix: "" };
+    const h = d.getHours();
+    return { hm: `${h % 12 || 12}:${m}`, suffix: h >= 12 ? tf.pm : tf.am };
   };
-  const money = (n) => `<bdi>${S.lang === "ar" ? `${n} ${t().currency}` : `${t().currency} ${n}`}</bdi>`;
+  const clock = (d) => {
+    const { hm, suffix } = timeParts(d);
+    return `<bdi class="clock">${hm}${suffix ? `<small>${suffix}</small>` : ""}</bdi>`;
+  };
+  const money = (n) => `<bdi>${t().money.replace("{n}", n)}</bdi>`;
+  // A sentence with a live number in it, such as "This screen clears in {n} s".
+  const countdown = (str, id, n) => str.replace("{n}", `<b id="${id}">${n}</b>`);
   const serviceName = (id) => t().service[id] || "";
   const serviceArt = (id, cls = "") =>
     id === "both"
       ? `<span class="art-pair ${cls}"><img src="assets/img/tawaf.svg" alt=""><img src="assets/img/saee.svg" alt=""></span>`
       : `<span class="art-one ${cls}"><img src="assets/img/${id}.svg" alt=""></span>`;
+
+  // Slots grouped by day, then by hour, with a gap where a quarter has already passed.
+  const slotGroups = () => {
+    const days = [];
+    for (const sl of slots) {
+      let day = days.find((d) => d.tomorrow === sl.tomorrow);
+      if (!day) days.push((day = { tomorrow: sl.tomorrow, hours: [] }));
+      const h = sl.time.getHours();
+      let hr = day.hours.find((x) => x.h === h);
+      if (!hr) {
+        const top = new Date(sl.time); top.setMinutes(0);
+        const tp = timeParts(top);
+        day.hours.push((hr = { h, night: h >= 18 || h < 5, label: tp.suffix ? `${tp.hm.split(":")[0]} ${tp.suffix}` : tp.hm, quarters: [null, null, null, null] }));
+      }
+      hr.quarters[sl.time.getMinutes() / 15] = sl;
+    }
+    return days;
+  };
 
   // ---------- shared pieces ----------
   const brand = () => `
@@ -174,21 +198,24 @@
           <div class="now-time">${I.clock}<span>${t().slot.now}</span><b id="now-clock">${clock(new Date())}</b></div>
         </div>
         <div class="slot-wrap">
-          <ul class="slots" role="listbox" aria-label="${t().slot.title}">
-            ${slots.map((sl) => {
-              const on = S.slot === sl.id;
-              const day = sl.tomorrow ? t().slot.tomorrow : t().slot.today;
-              const night = sl.time.getHours() >= 18 || sl.time.getHours() < 5;
-              return `
-                <li role="option" aria-selected="${on}" aria-disabled="${!sl.open}"
-                    class="${sl.open ? "" : "full"} ${on ? "on" : ""}" ${sl.open ? `data-act="slot" data-id="${sl.id}"` : ""}>
-                  <span class="slot-ico">${night ? I.moon : I.sun}</span>
-                  <span class="slot-time">${clock(sl.time)}</span>
-                  <span class="slot-day ${sl.tomorrow ? "tom" : ""}">${day}</span>
-                  <span class="slot-state">${sl.open ? `<span class="radio"></span>` : t().slot.full}</span>
-                </li>`;
-            }).join("")}
-          </ul>
+          <div class="slots" role="listbox" aria-label="${t().slot.title}">
+            ${slotGroups().map((day) => `
+              <section class="slot-day-group">
+                <h2 class="slot-day-title">${day.tomorrow ? t().slot.tomorrow : t().slot.today}</h2>
+                ${day.hours.map((hr) => `
+                  <div class="slot-hour">
+                    <span class="slot-hour-label">${hr.night ? I.moon : I.sun}<bdi>${hr.label}</bdi></span>
+                    <div class="slot-quarters">
+                      ${hr.quarters.map((sl) => !sl ? `<span class="slot-gap" aria-hidden="true"></span>` : `
+                        <button class="slot-btn ${sl.open ? "" : "full"} ${S.slot === sl.id ? "on" : ""}" role="option"
+                                aria-selected="${S.slot === sl.id}" ${sl.open ? `data-act="slot" data-id="${sl.id}"` : 'aria-disabled="true"'}>
+                          <bdi>${timeParts(sl.time).hm}</bdi>
+                          ${sl.open ? "" : `<small>${t().slot.full}</small>`}
+                        </button>`).join("")}
+                    </div>
+                  </div>`).join("")}
+              </section>`).join("")}
+          </div>
           <div class="scroll-hint">${I.chevronDown}<span>${t().slot.more}</span></div>
         </div>
       </section>
@@ -280,7 +307,7 @@
       </section>
       <footer class="nav conf-nav">
         <div class="clear">
-          <span>${t().done.clear} <b id="confirm-left">${S.confirmLeft}</b> ${t().done.sec}</span>
+          <span>${countdown(t().done.clear, "confirm-left", S.confirmLeft)}</span>
           <span class="meter"><i id="confirm-meter" style="width:${(S.confirmLeft / K.CONFIRM_CLEAR) * 100}%"></i></span>
         </div>
         <button class="btn primary" data-act="finish"><span>${t().done.finish}</span>${I.check}</button>
@@ -294,10 +321,10 @@
              <p class="muted">${t().rate.body}</p>
              <div class="faces">
                <button class="face good" data-act="rate">${I.faceGood}<span>${t().rate.good}</span></button>
-               <button class="face ok" data-act="rate">${I.faceOk}<span>${t().rate.ok}</span></button>
+               <button class="face meh" data-act="rate">${I.faceOk}<span>${t().rate.ok}</span></button>
                <button class="face bad" data-act="rate">${I.faceBad}<span>${t().rate.bad}</span></button>
              </div>
-             <p class="closing">${t().rate.closing} <b id="rate-left">${S.rateLeft}</b> ${t().done.sec}</p>`}
+             <p class="closing">${countdown(t().rate.closing, "rate-left", S.rateLeft)}</p>`}
       </section>`,
   };
 
@@ -316,7 +343,7 @@
           <span class="dialog-ico">${I.hourglass}</span>
           <h2 id="idle-title">${t().idle.title}</h2>
           <p>${t().idle.body}</p>
-          <p class="warn-text">${t().idle.until} <b id="idle-left">${S.idleLeft}</b> ${t().done.sec}</p>
+          <p class="warn-text">${countdown(t().idle.until, "idle-left", S.idleLeft)}</p>
           <div class="dialog-actions">
             <button class="btn ghost" data-act="restart">${I.refresh}<span>${t().idle.restart}</span></button>
             <button class="btn primary" data-act="stay"><span>${t().idle.stay}</span>${I.arrowEnd}</button>
@@ -328,12 +355,36 @@
   };
 
   // ---------- render ----------
+  // Copy what changed from `to` into `from`, keeping every element that already exists.
+  // Images, the video, scroll positions and entry animations are left untouched, so a tap
+  // changes only what it should and the screen never flickers.
+  function morph(from, to) {
+    if (from.nodeType !== to.nodeType || from.nodeName !== to.nodeName) { from.replaceWith(to.cloneNode(true)); return; }
+    if (from.nodeType !== 1) { if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue; return; }
+    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
+    for (const a of [...to.attributes]) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+    const f = [...from.childNodes], n = [...to.childNodes];
+    n.forEach((child, i) => (i < f.length ? morph(f[i], child) : from.appendChild(child.cloneNode(true))));
+    f.slice(n.length).forEach((child) => child.remove());
+  }
+
   function render() {
     const dir = S.screen === "language" ? "ltr" : t().dir;
     document.documentElement.dir = dir;
     document.documentElement.lang = S.screen === "language" ? "en" : S.lang;
+    const html = screens[S.screen]() + overlays() + `<div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+    const sameScreen = kiosk.dataset.screen === S.screen && kiosk.dataset.lang === S.lang;
     kiosk.dataset.screen = S.screen;
-    kiosk.innerHTML = screens[S.screen]() + overlays() + `<div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+    kiosk.dataset.lang = S.lang;
+    if (sameScreen) {
+      const next = document.createElement("template");
+      next.innerHTML = html;
+      const holder = kiosk.cloneNode(false);
+      holder.append(next.content);
+      morph(kiosk, holder);
+      return;
+    }
+    kiosk.innerHTML = html;
     if (S.screen === "timeslot") watchScroll();
   }
 
@@ -380,7 +431,6 @@
   const actions = {
     lang(btn) {
       const l = K.LANGUAGES.find((x) => x.code === btn.dataset.lang);
-      if (!l.on) return toast(window.I18N.en.langSoon);
       S.lang = l.code;
       S.sessionLeft = K.SESSION_LIMIT;
       slots = K.makeSlots();

@@ -24,9 +24,9 @@ We designed the kiosk around those people first, following the human-centred des
 
 | Step | What the pilgrim does | What the kiosk does |
 |---|---|---|
-| 1 | Picks a language | Eight languages as large cards. Arabic and English are live, and the whole layout mirrors for Arabic |
+| 1 | Picks a language | Eight languages as large cards: Arabic, English, Urdu, French, Indonesian, Malay, Turkish and Bengali. Arabic and Urdu mirror the whole layout right to left |
 | 2 | Chooses Tawaf, Sa'ee or both, and the number of tickets | Counts regular tickets (gold wristband, paid) and special needs tickets (blue wristband, free) separately, up to 10 in total |
-| 3 | Picks a 15-minute slot | Shows the time now. Full slots stay in the list, struck through |
+| 3 | Picks a 15-minute slot | Shows the time now, then one row per hour with its four quarter-hour slots, grouped under Today and Tomorrow. Full slots stay visible, struck through |
 | 4 | Reviews the booking | Repeats every choice and the total on one card |
 | 5 | Pays by card, phone or cash | Shows an animation of the physical action for the chosen method |
 | 6 | Takes the booking number and the wristbands | Shows the number in large type, a short video on wearing the wristband, and the cart pickup points |
@@ -53,7 +53,7 @@ PACT (People, Activities, Contexts, Technologies) is how we studied the situatio
 |---|---|
 | Elderly pilgrims, adults with children, wheelchair users | Large type and large touch targets on every screen. The kiosk stand has a height sensor that raises or lowers the screen, so a wheelchair user, a child and a tall adult all use it at eye level without help |
 | A wheelchair user whose ticket is not marked as special needs is turned back at the gate | A dedicated special needs counter, in blue, on the same screen as the regular counter rather than in a separate menu. The blue wristband is free, and cart staff are trained to give its holders priority |
-| Pilgrims from Saudi Arabia, Pakistan, Indonesia, Turkey, Bangladesh and many more | Arabic and English now, six more languages listed and ready to switch on. The Arabic layout mirrors completely: text, buttons, counters and the direction of every arrow |
+| Pilgrims from Saudi Arabia, Pakistan, Indonesia, Malaysia, Turkey, Bangladesh, francophone Africa and many more | Eight languages. Arabic and Urdu mirror completely: text, buttons, counters, the order of the rating faces and the direction of every arrow. Each language keeps its own clock: 24-hour in French, Turkish and Indonesian, AM and PM elsewhere. Bengali uses a Bengali typeface |
 | A pilgrim may be carrying bags or holding a child | **Fitts' law:** the Continue button is the largest target on every screen and always sits in the same bottom corner, so it can be hit in one tap |
 
 #### Activities
@@ -87,12 +87,12 @@ PACT (People, Activities, Contexts, Technologies) is how we studied the situatio
 
 <table>
 <tr>
-<td width="50%"><img src="docs/animations/card.webp" alt="Animation: a card inserted into the reader, PIN dots, then approved"></td>
+<td width="50%"><img src="docs/animations/card.webp" alt="Animation: a card pushed up into the reader, PIN dots, then approved"></td>
 <td width="50%"><img src="docs/animations/cash.webp" alt="Animation: a banknote fed into the acceptor slot"></td>
 </tr>
 <tr>
-<td align="center">Card: insert, enter the PIN, approved</td>
-<td align="center">Cash: feed the note into the slot</td>
+<td align="center">Card: up into the reader above, PIN, approved</td>
+<td align="center">Cash: the note goes in upright, short edge first</td>
 </tr>
 </table>
 
@@ -123,11 +123,16 @@ PACT (People, Activities, Contexts, Technologies) is how we studied the situatio
 | | |
 |---|---|
 | ![Language selection](docs/screenshots/01-language.webp) | ![Fifteen-minute time slots](docs/screenshots/03-time.webp) |
-| **Language.** Two live, six ready. | **Time.** Full slots stay visible. |
+| **Language.** Eight languages. | **Time.** One row per hour, full slots stay visible. |
 | ![The booking summary in Arabic](docs/screenshots/04-summary-ar.webp) | ![Card payment](docs/screenshots/05-pay-card.webp) |
 | **Summary, in Arabic.** The whole layout mirrors. | **Payment.** The animation shows what to do. |
-| ![Confirmation](docs/screenshots/07-confirmation.webp) | ![Rating](docs/screenshots/08-rating.webp) |
-| **Confirmation.** A number made to be photographed. | **Rating.** One tap, in any language. |
+| ![Confirmation](docs/screenshots/07-confirmation.webp) | ![Rating in Arabic, with Great on the right](docs/screenshots/08-rating-ar.webp) |
+| **Confirmation.** A number made to be photographed. | **Rating.** Great comes first in the reading direction: on the right in Arabic. |
+
+| | |
+|---|---|
+| ![Time slots in Urdu, right to left](docs/screenshots/11-time-ur.webp) | ![The service screen in Bengali](docs/screenshots/12-service-bn.webp) |
+| **Urdu.** Right to left, like Arabic. | **Bengali.** Set in a Bengali typeface. |
 
 <p align="center">
   <img src="docs/screenshots/09-portrait.webp" alt="The service screen on a portrait totem" width="320"><br>
@@ -171,7 +176,7 @@ Then open http://localhost:8000. The only thing loaded from the internet is the 
 ├── index.html            The page
 ├── assets/
 │   ├── css/styles.css    The visual design, including the landscape and portrait layouts
-│   ├── js/i18n.js        Every visible string, in Arabic and English
+│   ├── js/i18n.js        Every visible string, in eight languages, with each one's clock and currency format
 │   ├── js/data.js        Prices, timings, languages and the time slot generator
 │   ├── js/icons.js       Interface icons as inline SVG
 │   ├── js/art.js         The animated card and cash illustrations
@@ -180,10 +185,10 @@ Then open http://localhost:8000. The only thing loaded from the internet is the 
 │   ├── video/            The wristband video (640 × 360, 136 KB, no sound)
 │   └── flags/            Language flags
 ├── docs/                 Screenshots, animations and concept images used in this README
-└── tools/layout-check.html  Opens every screen at 26 screen sizes in both languages and reports anything that overlaps or overflows
+└── tools/layout-check.html  Opens every screen at 26 screen sizes in all eight languages and reports anything that overlaps or overflows
 ```
 
-To add a language, copy the `en` block in `assets/js/i18n.js`, translate it, and set `on: true` for it in `assets/js/data.js`. To change prices or timings, edit `assets/js/data.js`.
+To add a language, copy the `en` block in `assets/js/i18n.js`, translate it, and add it to `LANGUAGES` in `assets/js/data.js`. Keep `{n}` in every sentence that has it. To change prices or timings, edit `assets/js/data.js`.
 
 ## Limits
 
