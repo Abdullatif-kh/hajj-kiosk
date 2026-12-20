@@ -1,0 +1,17 @@
+# AI assistant files
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local
+*.log
+.env
+.env.*

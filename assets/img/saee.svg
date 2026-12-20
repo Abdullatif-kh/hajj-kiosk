@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <!-- the Mas'a between the two hills, with its green-lit stretch -->
+  <rect x="34" y="100" width="92" height="12" rx="6" fill="#EDE3CC"/>
+  <rect x="68" y="100" width="24" height="12" fill="#2F8A5B"/>
+  <!-- Safa -->
+  <path d="M6 114 L13 90 L22 82 L29 86 L38 72 L48 81 L55 94 L60 114 Z" fill="#DCCDAF" stroke="#8A744C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22 98 L30 92 L36 100 M40 88 L46 94" stroke="#8A744C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <!-- Marwa -->
+  <path d="M100 114 L105 96 L113 86 L121 90 L130 76 L141 85 L148 98 L154 114 Z" fill="#DCCDAF" stroke="#8A744C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M116 100 L124 94 L130 102 M134 90 L140 96" stroke="#8A744C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <!-- seven walks, back and forth -->
+  <path d="M46 52 H114" stroke="#B8902F" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M56 40 L44 52 L56 64" stroke="#B8902F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 40 L116 52 L104 64" stroke="#B8902F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

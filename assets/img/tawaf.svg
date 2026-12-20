@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <!-- back half of the circuit -->
+  <path d="M18 98 A62 22 0 0 1 142 98" stroke="#C9A24A" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <!-- the Kaaba, three-quarter view -->
+  <path d="M48 46 L84 54 L84 108 L48 100 Z" fill="#1E2422"/>
+  <path d="M84 54 L110 44 L110 98 L84 108 Z" fill="#323B37"/>
+  <path d="M48 46 L74 36 L110 44 L84 54 Z" fill="#454F4A"/>
+  <path d="M48 58 L84 66 L84 71 L48 63 Z" fill="#C9A24A"/>
+  <path d="M84 66 L110 56 L110 61 L84 71 Z" fill="#A9853A"/>
+  <path d="M70 76 L79 78 L79 102 L70 100 Z" fill="#C9A24A" opacity=".9"/>
+  <!-- front half of the circuit, counter-clockwise seen from above -->
+  <path d="M18 98 A62 22 0 0 0 142 98" stroke="#B8902F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M93 112 L109 117 L95 127" stroke="#B8902F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
