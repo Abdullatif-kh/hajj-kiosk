@@ -1,0 +1,61 @@
+<!doctype html>
+<html><body>
+<pre id="out">running</pre>
+<script>
+const sizes = [[1536,730],[1536,864],[1280,620],[1600,760],[1920,950],[1366,650],[1280,700],[360,740],[412,915],[740,360],[915,412],[1024,768],[1280,800],[1366,768],[1440,900],[1920,1080],[1920,880],[2560,1080],[2560,1440],[3840,2160],[1280,1024],[768,1024],[1080,1920],[810,1440],[390,844],[844,390]];
+const screens = ["language","service","timeslot","summary","payment&pay=card","payment&pay=cash","confirmation","rating"];
+const langs = ["en","ar"];
+const watch = ".top,.nav,.svc,.ticket,.counter,.pay,.pay-total,.pay-demo,.sum > div,.sum-art,.how-steps li,.how-text,.ref,.band-note,.map,.lang-btn,.lang-hello,.face,.slots li,.btn,.now-time,.hint,.steps li,.brand,.top-end";
+const problems = [];
+function inspect(doc, tag) {
+  const k = doc.querySelector(".kiosk"); const kr = k.getBoundingClientRect();
+  // 1. nothing escapes the screen
+  for (const el of k.querySelectorAll("*")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (el.closest(".slots") && !el.classList.contains("slots")) continue; // scrolling list
+    if (el.closest(".toast")) continue;
+    if (r.bottom > kr.bottom + 1 || r.right > kr.right + 1 || r.left < kr.left - 1 || r.top < kr.top - 1) {
+      problems.push(`${tag}: outside screen <${el.tagName.toLowerCase()} class="${el.className.baseVal ?? el.className}">`); break;
+    }
+  }
+  // 2. blocks do not overflow their own box
+  for (const el of k.querySelectorAll(watch)) {
+    if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)
+      problems.push(`${tag}: overflows .${String(el.className).split(" ")[0]} (${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight})`);
+  }
+  // 2b. watched blocks stay inside their parent box
+  for (const el of k.querySelectorAll(watch)) {
+    const p = el.parentElement; if (!p || el.closest(".slots") || !el.getClientRects().length) continue;
+    const a = el.getBoundingClientRect(), b = p.getBoundingClientRect();
+    if (a.bottom > b.bottom + 2 || a.top < b.top - 2 || a.right > b.right + 2 || a.left < b.left - 2)
+      problems.push(`${tag}: .${String(el.className).split(" ")[0]} sticks out of .${String(p.className).split(" ")[0]}`);
+  }
+  // 3. siblings in the body do not overlap
+  const body = k.querySelector(".screen.body") || k.querySelector(".screen");
+  const kids = [...body.children].filter(c => c.getBoundingClientRect().height);
+  for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
+    const a = kids[i].getBoundingClientRect(), b = kids[j].getBoundingClientRect();
+    const ov = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+    if (ov) problems.push(`${tag}: .${kids[i].className.split(" ")[0]} overlaps .${kids[j].className.split(" ")[0]}`);
+  }
+  // 4. body content fits vertically
+  if (body.scrollHeight > body.clientHeight + 2) problems.push(`${tag}: body taller than its space (${body.scrollHeight} > ${body.clientHeight})`);
+}
+(async () => {
+  let n = 0;
+  for (const [w, h] of sizes) for (const s of screens) for (const l of langs) {
+    const f = document.createElement("iframe");
+    f.style.cssText = `width:${w}px;height:${h}px;border:0;position:absolute;left:0;top:0`;
+    f.src = `../index.html?lang=${l}&screen=${s}&still=1`;
+    document.body.append(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 60));
+    try { inspect(f.contentDocument, `${w}x${h} ${l} ${s.split("&")[0]}${s.includes("pay=") ? "-" + s.split("=")[1] : ""}`); } catch (e) { problems.push(`${w}x${h} ${s}: ${e}`); }
+    f.remove(); n++;
+  }
+  document.getElementById("out").textContent = `checked ${n}\n` + (problems.length ? problems.join("\n") : "NO PROBLEMS");
+  document.title = "done";
+})();
+</script>
+</body></html>

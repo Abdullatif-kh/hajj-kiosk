@@ -253,8 +253,8 @@
               <em>${I.camera}${t().done.photo}</em>
             </div>
           </div>
-          ${S.regular ? `<div class="band-note gold"><span>${I.band}</span><div><b>${t().done.gold} <bdi>× ${S.regular}</bdi></b><p>${t().done.goldNote}</p></div></div>` : ""}
-          ${S.special ? `<div class="band-note blue"><span>${I.band}</span><div><b>${t().done.blue} <bdi>× ${S.special}</bdi></b><p>${t().done.blueNote}</p></div></div>` : ""}
+          ${S.regular ? `<div class="band-note gold"><span>${I.band}</span><div><b>${t().done.gold} <span class="qty">${S.regular}</span></b><p>${t().done.goldNote}</p></div></div>` : ""}
+          ${S.special ? `<div class="band-note blue"><span>${I.band}</span><div><b>${t().done.blue} <span class="qty">${S.special}</span></b><p>${t().done.blueNote}</p></div></div>` : ""}
           <div class="map">
             <h2>${I.pin}${t().done.pickup}</h2>
             <svg viewBox="0 0 320 140" role="img" aria-label="${t().done.pickup}">
@@ -271,12 +271,10 @@
         </div>
         <div class="howto">
           <h2>${t().done.howTo}</h2>
+          <video class="howto-video" src="assets/video/wristband.mp4" poster="assets/video/wristband-poster.jpg"
+                 autoplay muted loop playsinline disablepictureinpicture aria-label="${t().done.howTo}"></video>
           <ol class="how-steps">
-            ${A.wrist.map((svg, i) => `
-              <li class="${i === howStep ? "on" : ""}" data-how="${i}">
-                <span class="how-art">${svg}</span>
-                <span class="how-text"><b>${i + 1}</b>${t().done.howSteps[i]}</span>
-              </li>`).join("")}
+            ${t().done.howSteps.map((txt, i) => `<li class="${i === howStep ? "on" : ""}" data-how="${i}"><b>${i + 1}</b>${txt}</li>`).join("")}
           </ol>
         </div>
       </section>

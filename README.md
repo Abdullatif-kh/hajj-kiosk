@@ -29,7 +29,7 @@ We designed the kiosk around those people first, following the human-centred des
 | 3 | Picks a 15-minute slot | Shows the time now. Full slots stay in the list, struck through |
 | 4 | Reviews the booking | Repeats every choice and the total on one card |
 | 5 | Pays by card, phone or cash | Shows an animation of the physical action for the chosen method |
-| 6 | Takes the booking number and the wristbands | Shows the number in large type, a three-step wristband guide and the cart pickup points |
+| 6 | Takes the booking number and the wristbands | Shows the number in large type, a short video on wearing the wristband, and the cart pickup points |
 | 7 | Rates the experience | Three faces, one tap. The screen closes itself |
 
 ![The service screen: three services and two ticket counters](docs/screenshots/02-service.webp)
@@ -107,9 +107,9 @@ PACT (People, Activities, Contexts, Technologies) is how we studied the situatio
 | **Gestalt: similarity** | All service cards share one size and one selected state, learned once |
 | **Gestalt: figure-ground** | White cards stand out from the warm background, readable at a distance in bright light |
 | **Gestalt: continuity** | The progress bar connects five steps into one journey |
-| **Multimodal design** | The visual channel carries the whole flow. The wristband guide adds a second, wordless channel of illustrations for pilgrims who cannot read either language |
+| **Multimodal design** | The visual channel carries the whole flow. On the confirmation screen a short silent video of a pilgrim putting on the wristband adds a second channel, for pilgrims who cannot read either language |
 
-![Confirmation in Arabic: booking number, wristbands, pickup points and the wristband guide](docs/screenshots/10-confirmation-ar.webp)
+![Confirmation in Arabic: booking number, wristbands, pickup points and the wristband video](docs/screenshots/10-confirmation-ar.webp)
 
 ## Screens
 
@@ -167,11 +167,13 @@ Then open http://localhost:8000. The only thing loaded from the internet is the 
 │   ├── js/i18n.js        Every visible string, in Arabic and English
 │   ├── js/data.js        Prices, timings, languages and the time slot generator
 │   ├── js/icons.js       Interface icons as inline SVG
-│   ├── js/art.js         The card, cash and wristband illustrations
+│   ├── js/art.js         The animated card and cash illustrations
 │   ├── js/app.js         Screens, the booking flow and the timers
 │   ├── img/              Tawaf and Sa'ee illustrations
+│   ├── video/            The wristband video (640 × 360, 136 KB, no sound)
 │   └── flags/            Language flags
-└── docs/                 Screenshots, animations and concept images used in this README
+├── docs/                 Screenshots, animations and concept images used in this README
+└── tools/layout-check.html  Opens every screen at 26 screen sizes in both languages and reports anything that overlaps or overflows
 ```
 
 To add a language, copy the `en` block in `assets/js/i18n.js`, translate it, and set `on: true` for it in `assets/js/data.js`. To change prices or timings, edit `assets/js/data.js`.

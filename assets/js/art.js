@@ -1,4 +1,4 @@
-// Animated illustrations: the card reader, the banknote acceptor and the wristband guide.
+// Animated illustrations: the card reader and the banknote acceptor.
 // Each is inline SVG animated with CSS (see "illustrations" in styles.css), so it loops
 // smoothly like a GIF but stays sharp on any screen and weighs almost nothing.
 
@@ -72,28 +72,4 @@ window.ART = {
       </g>
     </svg>`,
 
-  // Three still frames; the kiosk highlights them in turn.
-  wrist: [
-    `<svg viewBox="0 0 140 120" aria-hidden="true">
-       <path d="M44 120V58c0-16 26-16 26 0v62Z" fill="#E1B48C"/>
-       <path d="M86 92c10-4 18-14 18-28 0-14-8-24-18-28" stroke="#C9A24A" stroke-width="9" fill="none" stroke-linecap="round"/>
-       <rect x="80" y="30" width="12" height="10" rx="2.5" fill="#7A5610"/>
-       <path d="M80 64h-6m0 0l5-5m-5 5l5 5" stroke="#1E2422" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-     </svg>`,
-    `<svg viewBox="0 0 140 120" aria-hidden="true">
-       <path d="M57 120V58c0-16 26-16 26 0v62Z" fill="#E1B48C"/>
-       <ellipse cx="70" cy="82" rx="17" ry="6" fill="none" stroke="#8A6A14" stroke-width="8"/>
-       <path d="M53 82a17 6 0 0 0 34 0" stroke="#C9A24A" stroke-width="8" fill="none" stroke-linecap="round"/>
-       <rect x="64" y="83" width="12" height="9" rx="2.5" fill="#7A5610"/>
-       <path d="M92 74l8-6M95 84h10M92 94l8 6" stroke="#1F7A4D" stroke-width="3.5" stroke-linecap="round"/>
-     </svg>`,
-    `<svg viewBox="0 0 140 120" aria-hidden="true">
-       <path d="M57 120V58c0-16 26-16 26 0v62Z" fill="#E1B48C"/>
-       <ellipse cx="70" cy="70" rx="15" ry="5.5" fill="none" stroke="#8A6A14" stroke-width="8"/>
-       <path d="M55 70a15 5.5 0 0 0 30 0" stroke="#C9A24A" stroke-width="8" fill="none" stroke-linecap="round"/>
-       <path d="M70 84v18m0 0l-6-6m6 6l6-6" stroke="#1E2422" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-       <circle cx="104" cy="44" r="14" fill="#1F7A4D"/>
-       <path d="M97 44l5 5 9-9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-     </svg>`,
-  ],
 };
