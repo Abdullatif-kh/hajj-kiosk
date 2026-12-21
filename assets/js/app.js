@@ -33,7 +33,6 @@
   let S = fresh();
   let slots = K.makeSlots();
   let lastTouch = Date.now();
-  let howStep = 0;
 
   const t = () => window.I18N[S.lang];
   const inSession = () => STEPS.includes(S.screen);
@@ -170,18 +169,12 @@
           <div class="counters">
             <div class="ticket gold">
               <span class="ticket-ico">${I.band}</span>
-              <div class="ticket-text">
-                <strong>${t().service.regular}</strong>
-                <span>${t().service.regularNote}</span>
-              </div>
+              <div class="ticket-text"><strong>${t().service.regular}</strong></div>
               ${counter("regular", S.regular, S.special)}
             </div>
             <div class="ticket blue">
               <span class="ticket-ico">${I.wheelchair}</span>
-              <div class="ticket-text">
-                <strong>${t().service.special}</strong>
-                <span>${t().service.specialNote}</span>
-              </div>
+              <div class="ticket-text"><strong>${t().service.special} <span class="free-tag">(${t().summary.free})</span></strong></div>
               ${counter("special", S.special, S.regular)}
             </div>
           </div>
@@ -224,7 +217,6 @@
     summary: () => {
       const sl = slots[S.slot];
       const price = K.PRICES[S.service];
-      const each = t().summary.each.replace("{n}", money(price));
       return `
         ${header()}
         <section class="screen body summary">
@@ -236,20 +228,22 @@
             </div>
             <div class="sum-tile">
               <span class="sum-ico">${I.clock}</span>
-              <div class="sum-text"><small>${t().summary.time}</small><strong>${clock(sl.time)}</strong><span>${sl.tomorrow ? t().slot.tomorrow : t().slot.today}</span></div>
+              <div class="sum-text"><small>${sl.tomorrow ? t().slot.tomorrow : t().slot.today}</small><strong>${clock(sl.time)}</strong></div>
             </div>
-            ${S.regular ? `
-            <div class="sum-tile gold">
+            <div class="sum-tile">
               <span class="sum-ico">${I.band}</span>
-              <div class="sum-text"><small>${t().summary.gold}</small><strong>${money(price * S.regular)}</strong><span><span class="qty">${S.regular}</span>${each}</span></div>
-            </div>` : ""}
-            ${S.special ? `
-            <div class="sum-tile blue">
-              <span class="sum-ico">${I.band}</span>
-              <div class="sum-text"><small>${t().summary.blue}</small><strong>${t().summary.free}</strong><span><span class="qty">${S.special}</span></span></div>
-            </div>` : ""}
+              <div class="sum-text"><small>${t().summary.tickets}</small>
+                <span class="sum-counts">
+                  ${S.regular ? `<span class="count gold">${I.band}<b>${S.regular}</b></span>` : ""}
+                  ${S.special ? `<span class="count blue">${I.wheelchair}<b>${S.special}</b></span>` : ""}
+                </span>
+              </div>
+            </div>
+            <div class="sum-tile total">
+              <span class="sum-ico">${I.cash}</span>
+              <div class="sum-text"><small>${t().summary.total}</small><strong>${money(price * S.regular)}</strong></div>
+            </div>
           </div>
-          <div class="sum-total"><small>${t().summary.total}</small><strong>${money(price * S.regular)}</strong></div>
         </section>
         ${nav({ back: "edit", next: "toPay", nextLabel: t().summary.next })}`;
     },
@@ -294,8 +288,8 @@
               <em>${I.camera}${t().done.photo}</em>
             </div>
           </div>
-          ${S.regular ? `<div class="band-note gold"><span>${I.band}</span><div><b>${t().done.gold} <span class="qty">${S.regular}</span></b><p>${t().done.goldNote}</p></div></div>` : ""}
-          ${S.special ? `<div class="band-note blue"><span>${I.band}</span><div><b>${t().done.blue} <span class="qty">${S.special}</span></b><p>${t().done.blueNote}</p></div></div>` : ""}
+          ${S.regular ? `<div class="band-note gold"><span>${I.band}</span><div><b>${t().summary.gold} <span class="qty">${S.regular}</span></b></div></div>` : ""}
+          ${S.special ? `<div class="band-note blue"><span>${I.band}</span><div><b>${t().summary.blue} <span class="qty">${S.special}</span></b></div></div>` : ""}
           <div class="map">
             <h2>${I.pin}${t().done.pickup}</h2>
             <svg viewBox="0 0 320 140" role="img" aria-label="${t().done.pickup}">
@@ -312,11 +306,8 @@
         </div>
         <div class="howto">
           <h2>${t().done.howTo}</h2>
-          <video class="howto-video" src="assets/video/wristband.mp4" poster="assets/video/wristband-poster.jpg"
+          <video class="howto-video" src="${window.ASSETS.video}" poster="assets/video/wristband-poster.jpg"
                  autoplay muted loop playsinline disablepictureinpicture aria-label="${t().done.howTo}"></video>
-          <ol class="how-steps">
-            ${t().done.howSteps.map((txt, i) => `<li class="${i === howStep ? "on" : ""}" data-how="${i}"><b>${i + 1}</b>${txt}</li>`).join("")}
-          </ol>
         </div>
       </section>
       <footer class="nav conf-nav">
@@ -437,7 +428,6 @@
   function reset() {
     S = fresh();
     slots = K.makeSlots();
-    howStep = 0;
     render();
   }
 
@@ -470,8 +460,7 @@
         S.processing = false;
         S.ref = `HJ-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
         S.confirmLeft = K.CONFIRM_CLEAR;
-        howStep = 0;
-        go("confirmation");
+            go("confirmation");
       }, K.PAY_DELAY * 1000);
     },
     finish() { S.rateLeft = K.RATE_CLOSE; go("rating"); },
@@ -526,10 +515,6 @@
       if (S.confirmLeft <= 0) { S.rateLeft = K.RATE_CLOSE; return go("rating"); }
       $("#confirm-left", kiosk).textContent = S.confirmLeft;
       $("#confirm-meter", kiosk).style.width = `${(S.confirmLeft / K.CONFIRM_CLEAR) * 100}%`;
-      if (tick % 3 === 0) {
-        howStep = (howStep + 1) % 3;
-        kiosk.querySelectorAll("[data-how]").forEach((li) => li.classList.toggle("on", Number(li.dataset.how) === howStep));
-      }
     }
 
     if (S.screen === "rating" && !S.thanks) {

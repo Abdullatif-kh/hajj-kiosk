@@ -3,12 +3,13 @@
 <pre id="out">running</pre>
 <script>
 // ?langs=ar,ur limits the languages; ?quick=1 checks eight representative sizes only;
-// ?part=a or ?part=b checks the first or second half of the sizes.
+// ?part=a or ?part=b checks the first or second half of the sizes; ?screens=summary,payment limits the screens.
 const q = new URLSearchParams(location.search);
 const allSizes = [[1536,730],[1536,864],[1280,620],[1600,760],[1920,950],[1366,650],[1280,700],[360,740],[412,915],[740,360],[915,412],[1024,768],[1280,800],[1366,768],[1440,900],[1920,1080],[1920,880],[2560,1080],[2560,1440],[3840,2160],[1280,1024],[768,1024],[1080,1920],[810,1440],[390,844],[844,390]];
 const half = q.get("part") === "a" ? allSizes.slice(0, 13) : q.get("part") === "b" ? allSizes.slice(13) : allSizes;
 const sizes = q.get("quick") ? allSizes.filter(([w,h]) => ["1024x768","1920x880","1536x730","1080x1920","768x1024","390x844","844x390","2560x1080"].includes(w+"x"+h)) : half;
-const screens = ["language","service","timeslot","summary","payment&pay=card","payment&pay=cash","confirmation","rating"];
+const allScreens = ["language","service","timeslot","summary","payment&pay=card","payment&pay=cash","confirmation","rating"];
+const screens = q.get("screens") ? allScreens.filter((x) => q.get("screens").split(",").includes(x.split("&")[0])) : allScreens;
 const langs = q.get("langs") ? q.get("langs").split(",") : ["en","ar","ur","fr","id","ms","tr","bn"];
 const watch = ".top,.nav,.svc,.ticket,.counter,.pay,.pay-total,.pay-demo,.sum > div,.sum-art,.how-steps li,.how-text,.ref,.band-note,.map,.lang-btn,.lang-hello,.face,.slots li,.btn,.now-time,.hint,.steps li,.brand,.top-end";
 const problems = [];
@@ -62,6 +63,8 @@ function inspect(doc, tag) {
     f.src = `../index.html?lang=${l}&screen=${s}&still=1`;
     document.body.append(f);
     await new Promise(r => f.onload = r);
+    // wait until the screen has been drawn (up to 3 s)
+    for (let i = 0; i < 60 && !f.contentDocument.querySelector(".kiosk .screen"); i++) await new Promise(r => setTimeout(r, 50));
     await new Promise(r => setTimeout(r, 60));
     try { inspect(f.contentDocument, `${w}x${h} ${l} ${s.split("&")[0]}${s.includes("pay=") ? "-" + s.split("=")[1] : ""}`); } catch (e) { problems.push(`${w}x${h} ${s}: ${e}`); }
     f.remove(); n++;
