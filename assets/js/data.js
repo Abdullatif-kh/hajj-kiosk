@@ -25,7 +25,15 @@ window.KIOSK = {
 
   // Fifteen-minute slots starting from the next quarter hour, for the next 13.5 hours.
   // Roughly two in seven are already full, in a fixed pattern so screenshots are stable.
-  makeSlots(now = new Date()) {
+  // The current time. ?at=09:20 fixes it, for documentation screenshots.
+  now() {
+    const at = new URLSearchParams(location.search).get("at");
+    const d = new Date();
+    if (at && /^\d{1,2}:\d{2}$/.test(at)) { const [h, m] = at.split(":"); d.setHours(+h, +m, 0, 0); }
+    return d;
+  },
+
+  makeSlots(now = this.now()) {
     const start = new Date(now);
     start.setSeconds(0, 0);
     start.setMinutes(Math.ceil((start.getMinutes() + 1) / 15) * 15);

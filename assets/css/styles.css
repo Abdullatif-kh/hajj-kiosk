@@ -663,3 +663,7 @@ html[dir="rtl"] .steps li.now::before { transform-origin: right center; }
 .sum-art .art-pair { padding: .1rem; gap: 0; }
 .sum-art .art-pair img { width: 50%; }
 @media (max-width: 640px) { .sum-art, .sum-ico { width: 5.6rem; height: 5.6rem; } }
+
+/* a kiosk: pictures cannot be dragged, nothing can be selected or long-pressed */
+.kiosk img, .kiosk svg, .kiosk video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.kiosk img { pointer-events: none; }

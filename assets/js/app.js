@@ -188,7 +188,7 @@
       <section class="screen body slot">
         <div class="slot-head">
           <h1>${t().slot.title}</h1>
-          <div class="now-time">${I.clock}<span>${t().slot.now}</span><b id="now-clock">${clock(new Date())}</b></div>
+          <div class="now-time">${I.clock}<span>${t().slot.now}</span><b id="now-clock">${clock(K.now())}</b></div>
         </div>
         <div class="slot-wrap">
           <div class="slots" role="listbox" aria-label="${t().slot.title}">
@@ -469,6 +469,9 @@
     restart() { reset(); },
   };
 
+  // A kiosk: no dragging pictures out, no long-press or right-click menu.
+  ["dragstart", "contextmenu"].forEach((ev) => kiosk.addEventListener(ev, (e) => e.preventDefault()));
+
   kiosk.addEventListener("click", (e) => {
     const el = e.target.closest("[data-act]");
     if (!el || !kiosk.contains(el)) return;
@@ -507,7 +510,7 @@
 
     if (S.screen === "timeslot") {
       const nc = $("#now-clock", kiosk);
-      if (nc) nc.innerHTML = clock(new Date());
+      if (nc) nc.innerHTML = clock(K.now());
     }
 
     if (S.screen === "confirmation") {
@@ -525,13 +528,13 @@
     }
   }, 1000);
 
-  // Deep links for demos and screenshots: ?lang=ar&screen=summary&pay=cash&still=1
+  // Deep links for demos and screenshots: ?lang=ar&screen=summary&pay=cash&still=1 (&demo=1 fills in a sample booking)
   const q = new URLSearchParams(location.search);
   if (q.get("lang") && window.I18N[q.get("lang")]) S.lang = q.get("lang");
   const target = q.get("screen");
   if (target && ORDER.includes(target)) {
     const at = ORDER.indexOf(target);
-    if (at > 1) { S.service = "both"; S.regular = 2; S.special = 1; }
+    if (at > 1 || q.get("demo")) { S.service = "both"; S.regular = 2; S.special = 1; }
     if (at > 2) S.slot = slots.findIndex((s) => s.open && s.id > 3);
     if (at > 4) S.ref = "HJ-2026-418502";
     if (target === "payment" && q.get("pay")) S.pay = q.get("pay");
