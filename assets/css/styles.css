@@ -667,3 +667,8 @@ html[dir="rtl"] .steps li.now::before { transform-origin: right center; }
 /* a kiosk: pictures cannot be dragged, nothing can be selected or long-pressed */
 .kiosk img, .kiosk svg, .kiosk video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .kiosk img { pointer-events: none; }
+
+/* no blue tap flash on phones and tablets, anywhere in the kiosk */
+html { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [data-act] { touch-action: manipulation; }

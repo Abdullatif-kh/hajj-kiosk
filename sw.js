@@ -2,7 +2,7 @@
 // after that it opens from the cache instantly and keeps working without internet.
 // Files are refreshed in the background on every visit; change VERSION to drop the whole cache.
 
-const VERSION = "hajj-kiosk-v8";
+const VERSION = "hajj-kiosk-v9";
 const FILES = [
   "./",
   "index.html",
