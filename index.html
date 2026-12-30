@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // The live kiosk always opens on the secure address, which the offline cache needs.
+    if (location.protocol === "http:" && location.hostname === "hajj.abdullatifkh.com") location.protocol = "https:";
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tawaf and Sa'ee booking kiosk</title>
-  <meta name="description" content="A touchscreen kiosk for booking a Tawaf or Sa'ee time slot during Hajj. Arabic and English. Runs full screen on any kiosk display.">
+  <meta name="description" content="A touchscreen kiosk for booking a Tawaf or Sa'ee time slot during Hajj. In eight languages. Runs full screen on any kiosk display.">
+  <link rel="canonical" href="https://hajj.abdullatifkh.com/">
   <meta name="theme-color" content="#0f3b30">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">

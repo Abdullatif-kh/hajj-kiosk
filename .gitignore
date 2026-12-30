@@ -13,5 +13,6 @@ desktop.ini
 
 # Local
 *.log
+.wrangler/
 .env
 .env.*

@@ -1,0 +1,12 @@
+// The kiosk at hajj.abdullatifkh.com: plain files on Cloudflare, with no server code and no build step.
+// .assetsignore says which files are published. Every push to main goes online by itself (Workers Builds).
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "hajj-kiosk",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "hajj.abdullatifkh.com", "custom_domain": true }],
+  // Addresses stay exactly as the files are named, so the offline cache in sw.js never stores a redirect.
+  "assets": { "directory": ".", "html_handling": "none" }
+}

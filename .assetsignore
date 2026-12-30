@@ -1,0 +1,5 @@
+# Only the files of the kiosk are published. Everything else stays in the repository.
+/*
+!/index.html
+!/sw.js
+!/assets
