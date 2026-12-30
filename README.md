@@ -8,7 +8,7 @@
 
 Choose a service, pick a time, pay, and collect a wristband in under two minutes, in any of eight languages, without reading a single instruction.
 
-[**Open the kiosk**](https://abdullatif-kh.github.io/hajj-kiosk/)
+[**Open the kiosk**](https://hajj.abdullatifkh.com)
 
 </div>
 
@@ -161,13 +161,15 @@ PACT (People, Activities, Contexts, Technologies) is how we studied the situatio
 
 It is plain HTML, CSS and JavaScript, with no build step and no server code.
 
-**From the web.** Open https://abdullatif-kh.github.io/hajj-kiosk/ in the kiosk's browser in full-screen mode. In Chrome:
+**From the web.** Open https://hajj.abdullatifkh.com in the kiosk's browser in full-screen mode. In Chrome:
 
 ```bash
-chrome --kiosk --noerrdialogs --disable-pinch https://abdullatif-kh.github.io/hajj-kiosk/
+chrome --kiosk --noerrdialogs --disable-pinch https://hajj.abdullatifkh.com
 ```
 
 After the first visit the kiosk is cached and keeps working offline.
+
+The site is served by Cloudflare. Every push to `main` puts it online by itself: `wrangler.jsonc` holds the address and `.assetsignore` says which files are published.
 
 **From a local copy.**
 
